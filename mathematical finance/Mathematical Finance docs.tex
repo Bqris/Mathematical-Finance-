@@ -60,7 +60,7 @@ Our primary goal is to catch intricate patterns present in the financial markets
 \section{First Look at PINNs}\label{s:1}
 To see why using PINNs might be a good idea to employ in financial markets, let me describe their working principles quickly. First of all they are special class of more broad category of algorithms known as neural networks. The whole idea of neural network architecture is basically to learn from training data. The events in real world can effect each other in every possible way imaginable, these effects can be highly non-linear, this non-linearity can be captured by neural nets\footnote{\url{https://www.youtube.com/watch?v=pdNYw6qwuNc}}. The classical architecture consists of layers of nodes, also called neurons. These nodes can be connected to each other in quite intricate manner, but usually they are structured as shown in the figure below
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Artificial_neural_network.svg.png}
     \caption{Basic structure of Feedforward Neural Nets}
@@ -149,7 +149,7 @@ In the equation (3) I apply the function in the point-wise manner, that is:
 \end{center}
 Now, let me describe the process of constructing functions with a final diagram:
 \clearpage
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{The-structure-of-a-feedforward-neural-network.png}
     \caption{Summary of the Process}
@@ -183,7 +183,7 @@ Where $||\mathbf{x} -\mathbf{y}||^2 = \sum_{i=1}^{M}(x_i - y_i)^2$ the square of
 \hspace{-0.5cm} Now, the notation might seem a bit odd, and the definition might seem perplexing, but it is not. Loss function is a function of our model $\mathcal{M}$, what kind of space is it? It is the euclidean space whose dimension is sum of all parameters present in the model, that is, number of weights + number of biases. For instance, every possible model $\mathcal{M}$ for the neural net depicted in the figure (1) can be thought of as a point of $\mathbb{R}^{26}$ (number of weights: 3x4 + 4x2 = 20, number of biases: 4 + 2 =  6. In total 26 parameters that controls the space). That is for every possible configuration of values of weights, and biases ("trainable parameters") Loss function gives us a real number. The whole idea of backpropagation is to figure a way out to minimize the Loss function over arbitrarily large dimensional spaces.
 \subsection{Optimization Over Arbitrarily Large Dimensional Spaces}
 (bkz. Yüzüp Yüzüp Kuyruğuna Gelememek, bkz. Unreasonable Effectiveness of Mathematics) There is a saying "Immature optimization is the root of all evil.", well it is, but before that, what is optimization, I need to dissolve all ambiguity in order to keep things tractable. Imagine a function $f:\mathbb{R}\to\mathbb{R}$. We can define two notions of optimization, global optimization and local optimization. Global optimization is the process of finding the global minimum or maximum of a given function, local optimization defined similarly. The most effective tool we possess, that might help us to achieve such a goal is... well, calculus. In single variable calculus it is quite simple to find the values for which function is optimized, you simply seek the points for which $\frac{df}{dx} = 0$, and second derivative is tell you whether you find the maxima or minima. However as dimension grow, (even up to infinity) the process become much more cumbersome, but still manageable for time to time. Imagine a function $f(x,y) = z$ whose graph is given above in figure(3). The method for finding local minima/maxima is now changed. One needs to consider the points for which gradient of the function f vanishes, i.e. $\nabla f|_{\mathbf{x} = (a_1,a_2)}= 0$. The gradient of a function $g:\mathbb{R}^n \to \mathbb{R}$ is given by
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{pert2.png}
     \caption{Graph of some weird function f(x,y) = z}
@@ -212,7 +212,7 @@ Same thing can also be expressed in terms of matrices as
      T^1_{f_\mathbf{x}}(\mathbf{x} + \mathbf{u}) = f(\mathbf{x}) + \mathbf{\nabla f}|_\mathbf{x}\cdot\mathbf{u} 
 \end{equation}
 (bkz. Figure 4) To verify that, let us calculate this matrix product
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\linewidth]{Screenshot 2025-05-01 at 01.16.41.png}
     \caption{Gradient of the function}
@@ -227,7 +227,7 @@ Same thing can also be expressed in terms of matrices as
 Now, expressing these operation using linear algebra helps us to keep things in order and as compact as possible. We want to show that the vector $(\mathbf{\nabla f}|_\mathbf{x})^T$ (transpose of the gradient is called the gradient vector) is the direction for which the function is increasing the most. It is suffices, then, to show that first order approximation of $f$ is maximized when $\frac{\mathbf{u}}{||\mathbf{u}||} = \frac{\mathbf{\nabla f}}{||\mathbf{\nabla f}||}$ (this is mathematically accurate way to say that two vectors have the same direction). Looking at right hand side of eq(9), one can realize that the expression $\mathbf{\nabla f}|_{\mathbf{x}}\cdot\mathbf{u}$ is equivalent to dot product of two vectors $(\mathbf{\nabla f})^T$ and $\mathbf{u}$. Then it is a simple mathematical fact that the dot product of two vectors are maximized when they are in the same direction. This completes the proof. \qed 
 \par\vspace{0.5cm}
 \hspace{-0.5cm}Intuitively, gradient vector $(\mathbf{\nabla f})^T$ of a function $f:\mathbb{R}^n \to \mathbb{R}$ can be understood as vector a field $(\mathbf{\nabla f})^T :\mathbb{R}^n \to \mathbb{R}^n$ whose value at $\mathbf{x}$ is the vector $(\mathbf{\nabla f})^T(\mathbf{x}) = (\mathbf{\nabla f|_{\mathbf{x}})}^T$ that is perpendicular to level line of the function $f$ that pass through $\mathbf{x}$ and whose magnitude is proportional to how fast function changes around that point, figure 5 illustrates the point.
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Screenshot 2025-05-01 at 01.20.10.png}
     \caption{Gradient as a vector field}
@@ -286,7 +286,7 @@ So the full form of the Jacobian can be written for a function $f: \mathbb{R}^n\
         \frac{\partial f^1}{\partial x_1}|_\mathbf{p} & \frac{\partial f^1}{\partial x_2}|_\mathbf{p} & \dots & \frac{\partial f^1}{\partial x_n}|_\mathbf{p} \\ \frac{\partial f^2}{\partial x_1}|_\mathbf{p} & \frac{\partial f^2}{\partial x_2}|_\mathbf{p} & \dots & \frac{\partial f^2}{\partial x_n}|_\mathbf{p} \\ \vdots & \vdots & \dots & \vdots \\\frac{\partial f^m}{\partial x_1}|_\mathbf{p} & \frac{\partial f^m}{\partial x_2}|_\mathbf{p} & \dots & \frac{\partial f^m}{\partial x_n}|_\mathbf{p}
     \end{bmatrix}
 \end{equation}
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{Screenshot 2025-05-01 at 16.30.34.png}
     \caption{Generalized notion of derivative}
@@ -312,7 +312,7 @@ Looking at the similarities between these two expressions, we can say that $\mat
 \\
 Understanding tensors is somewhat difficult as there are not any clear visual representation of these objects. Tensors are natural extension of matrices, they are mathematical objects that stores multi-dimensional data, similar to the matrices. To understand where they come from, follow the analogy given below:
 Numbers are rank-0 tensors, vectors are rank-1 tensors, matrices are rank-2 tensors, ... Try to imagine what would a rank-3 tensor would look like:
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\linewidth]{Screenshot 2025-05-01 at 17.33.39.png}
     \caption{Rank 3 tensor}
@@ -442,7 +442,7 @@ Now elements $\alpha \in \mathbf{V}^*$ are called covariant vectors, because whe
 \end{bmatrix}_\mathcal{B} \cdot \mathbf{M}_{\mathcal{B}\to\tilde{\mathcal{B}}}
 \end{equation}
 Intuitively, all that formulation of dual spaces is to provide a machinery for us to construct functions that eats vectors and spits real numbers. We will define general tensors using vectors and dual vectors (covectors, or 1-forms). For example, an element dual vector space can be thought of linear level planes as shown in the figure (8), when it eats a vector, it returns the number of level planes pierced by vectors. It is a machine that eats a vector and gives a real number in a linear fashion. 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Screenshot 2025-05-02 at 15.54.08.png}
     \includegraphics[width=0.5\linewidth]{Screenshot 2025-05-02 at 16.54.38.png}
@@ -499,14 +499,14 @@ Main incentive for introducing tensors is that they give us a mathematical frame
     Where $\begin{pmatrix}
             T_{i_1,\dots,i_s}^{j_1,\dots,j_r} 
         \end{pmatrix}_y$ represents components of the tensor $\mathbf{T}$ in y coordinate. This transformation rule is a mix of covector and vector component transformations as given in eq(23) and eq(35). Since we are talking about tensor fields, you can imagine at each point $p\in\mathbb{R}^n$ there lives the tangent tensor space $T_p\mathbb{T}^r_s(\mathbb{R}^n)$, and at p, general coordinate transformation $y:\mathbb{R}^n \to \mathbb{R}^n$ causes a change of basis in $T_p\mathbb{T}^r_s (\mathbb{R}^n)$ is given by $\frac{\partial y}{\partial x}$ evaluated at $p$. So at each point $p\in\mathbb{R}^n$, the change of basis matrix is the Jacobian $\mathbf{J}_py$ of $y$ at $p$. I also would like to add as a reminder that $(\mathbf{J}_py)^{-1} =\frac{\partial x}{\partial y}$.\footnote{\url{https://www.youtube.com/watch?v=XtpVVcKXfnA&list=PLdgVBOaXkb9D6zw47gsrtE5XqLeRPh27_&index=6}}
-        \begin{figure}
+        \begin{figure}[htbp]
             \centering
             \includegraphics[width=0.8\linewidth]{Jacobian_determinant_and_distortion.svg.png}
             \caption{Jacobian of a Function as its best Linear Approximation}
             \label{fig:enter-label}
         \end{figure}
         \item \textbf{Metric tensor} is a precious tool that imparts the notion of geometry, distances and angles to an abstract space. Imagine the real plane, choose two points, there is a distance function defined on that space that tells you how far apart these points are. However, metric and metric tensor are different things. Metric tensor will eventually give us a metric for overall space. 
-                \begin{figure}[h]
+                \begin{figure}[htbp]
             \centering
             \includegraphics[width=0.5\linewidth]{Screenshot 2025-05-03 at 22.10.04.png}
             \caption{Surfaces as Augmentation of Tangent Vector Spaces
@@ -537,7 +537,7 @@ Main incentive for introducing tensors is that they give us a mathematical frame
         \begin{equation}
             \nabla(\mathbf{X},\mathbf{V})^i_j = (\nabla_\mathbf{v}\mathbf{X})^i_j = \frac{\partial X^i}{\partial x^j} + \Gamma^i_{jk}X^jX^k
         \end{equation}
-        \begin{figure}[h]
+        \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Tangentialvektor.svg.png}
     \caption{Tangent Vector space at $x \in \mathcal{M}$, denoted by $T_x\mathcal{M}$}
@@ -555,7 +555,7 @@ Main incentive for introducing tensors is that they give us a mathematical frame
     \frac{\partial \tilde{x}^m}{\partial x^s}
 \end{equation}
 The intuition behind this definition can be justified by analyzing the structure of naive tensorial derivative and why they failed to be in a tensorial form, to resolve that issue it turns out that the most natural structure to add is connection coefficients.
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Parallel_transport_sphere.svg.png}
     \caption{Covariant derivative as an object that connects two nearby Tangent Vector Spaces on surface $\mathcal{M}$}
@@ -611,7 +611,7 @@ That is all, we have the backpropagation.
 \section{News Reading and Sentiment Analysis}
 \section{Probability and Stochastic Processes}
 Probabilities do play an important role both in modeling of financial systems, statistics and naturally in neural net algorithms. It is quite important to know how to define the concept of probability in rigorous mathematical settings in order for us to manipulate them further and thus be able to make meaningful  statements regarding the overall system we are building. We need to integrate probabilities in our model, for us to do that we need to make few mathematical assumptions about these relations. For instance we will model economic markets as Brownian motions, and we define what Brownian motion is in terms of random variables. The game is simple actually, we need concepts, and we need mathematically, so we define and refine, define and refine, and make critical assumptions and prove them. 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\linewidth]{projectBrownian1.png}
     \caption{Simple Brownian Motion with constant upward drift coefficient
@@ -695,7 +695,7 @@ Above expression makes it clear as to what probability density means: it is a fu
 \end{equation}
 In the discrete case, one has the Probability mass function, denoted by \begin{equation}p_\mathbf{x}(a) = \mathbb{P}(\{X = a\})\end{equation}
 Let us consider an example of the continuous case: Imagine that you are trying to understand the distribution of human height, for that you choose 1000 random people from all around the world. You partition heights with $h_0 =(0cm,2cm], h_1=(2cm,4cm],\dots,h_n=(2n, 2n+2] $ classes, you measure heights of each of 1000 people, and for each class you count how many people's height belong to this class. You will approximately obtain the following histogram:
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{output.png}
     \caption{Caption}
@@ -710,14 +710,14 @@ and that
     P_\mathbf{X}(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{\left(\frac{x-\mu}{\sigma}\right)^2}
     \end{equation}
     Now, as always, we generalize the notion of probability density, and consider all continuous, bounded, non-negative function that integrates to 1 over $\mathbb{R}$ to be a density of some probability measure. This is such a beautiful classification as it will allow us to consider exotic probability densities to model random fluctuations of the financial markets.
-    \begin{figure}[h]
+    \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.7\linewidth]{output-2.png}
         \caption{Normal distribution with mean $\mu = 170$ and standard deviation $\sigma$}
         \label{fig:enter-label}
     \end{figure}
     There are billions of such functions each of which describes a different process. The study of such functions is a branch of statistics. For instance, given a finite set of samples, is it possible that one can predict the probability density of such samples as a function of several parameters (known as observables)? Kernel Density Approximation is one algorithm to construct such functions. Asking the reverse of that question, can one correctly sample from a given probability distribution? Monte Carlo Markov Chain algorithm is one of the most important algorithms from 20th century, it is an efficient algorithm that uses Markov chains to sample points from given probability distribution.
-    \begin{figure}[h]
+    \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.7\linewidth]{Markov-chain-Monte-Carlo-sampling-using-random-walk.ppm.png}
         \caption{MCMC algorithm}
@@ -758,7 +758,7 @@ For instance if we consider a random variable whose induced CDF admits a gaussia
 \begin{equation}
     \frac{1}{\sigma\sqrt{2\pi}}\int_\mathbb{R}xe^{\left(\frac{x-\mu}{\sigma}\right)^2}dx = \mu
 \end{equation}
-\begin{figure}
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{Beta_first_moment.svg.png}
     \caption{Expected value as a center of mass of the probability density}
@@ -769,7 +769,7 @@ For instance if we consider a random variable whose induced CDF admits a gaussia
    \mathbf{V}[X] = \mathbb{E}[(\mathbf{X} -\mathbb{E}[\mathbf{X}])^2
 \end{equation}
 To understand structure of this equation, remember that $\mathbb{E}[\mathbf{X}]$ is a definite real number, it is constant, and we define $\mathbf{X} -\mathbb{E}[\mathbf{X}]:\Omega \to \mathbb{R}$ and it is defined by $(\mathbf{X} -\mathbb{E}[\mathbf{X}])(\omega) = \mathbf{X}(\omega) - \mathbb{E}[\mathbf{X}]$, other operations are defined similarly.
-\begin{figure}
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{ChatGPT Image May 6, 2025 at 03_20_32 PM.png}
     \caption{Variances of Two Different Normal Distributions}
