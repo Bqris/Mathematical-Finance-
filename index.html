@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Barış Bostancı — Mathematical Finance & Fintech</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="hero">
+  <h1>Mathematical Finance &amp; Fintech</h1>
+  <p class="byline">Barış Bostancı · Ege Ercan</p>
+  <p class="tagline">A high-level description of the mathematical structure for a fintech project — exploring Physics-Informed Neural Networks (PINNs), stochastic processes, and risk modelling.</p>
+</header>
+
+<main>
+  <section id="documents">
+    <h2>Documents</h2>
+    <div class="doc-grid">
+      <a class="doc-card" href="mathematical%20finance/Mathematical%20Finance%20docs.pdf">
+        <h3>Mathematical Finance Docs</h3>
+        <p>Proposing a High-Level Description for the Mathematical Structure for a Fintech Project.</p>
+        <span class="cta">Open PDF →</span>
+      </a>
+      <a class="doc-card" href="448_Project-3.pdf">
+        <h3>448 Project</h3>
+        <p>Course project report (CENG/MATH 448).</p>
+        <span class="cta">Open PDF →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Figures</h2>
+    <div class="gallery"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="y"></span> Barış Bostancı. Built with plain HTML/CSS, hosted on GitHub Pages.</p>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const figures = [
+    "41583_2020_277_Fig1_HTML.png",
+    "Artificial_neural_network.svg.png",
+    "The-structure-of-a-feedforward-neural-network.png",
+    "sigmoidfunc.png",
+    "gradientdescent.png",
+    "Beta_first_moment.svg.png",
+    "Jacobian_determinant_and_distortion.svg.png",
+    "Markov-chain-Monte-Carlo-sampling-using-random-walk.ppm.png",
+    "Parallel_transport_sphere.svg.png",
+    "Tangentialvektor.svg.png",
+    "projectBrownian1.png",
+    "pert2.png",
+    "pertsurface.png",
+    "output.png",
+    "output-2.png"
+  ];
+  const g = document.querySelector('.gallery');
+  figures.forEach(f => {
+    const a = document.createElement('a');
+    a.href = "mathematical finance/" + f;
+    a.innerHTML = `<img loading="lazy" src="mathematical finance/${encodeURIComponent(f)}" alt="${f}">`;
+    g.appendChild(a);
+  });
+</script>
+</body>
+</html>
